@@ -45,6 +45,7 @@ Sabas_DickKaven_AIBJ1/
 ├── index.html
 ├── README.md
 ├── data/portfolio.json
+├── data/portfolio-data.js (copy of the JSON for opening the page from disk)
 ├── css/style.css
 ├── js/script.js
 └── images/ (profile.jpg, project1.jpg, project2.jpg, project3.jpg)
@@ -55,10 +56,11 @@ Sabas_DickKaven_AIBJ1/
 1. Open `data/portfolio.json`.
 2. Add a new object to the `projects` array with `title`, `description`, `image`, `imageAlt`, `technologies` (array), `category`, and `link`.
 3. Save and refresh the page. The new card appears automatically.
+4. Make the same change in `data/portfolio-data.js` so the page still shows it when opened directly from disk.
 
 ## Running locally
 
-`fetch()` does not work when the page is opened directly as a file. Use a local server, for example the VS Code Live Server extension, or run `python -m http.server` in this folder and open http://localhost:8000.
+Double-click `index.html` to open it. Browsers block `fetch()` for files opened from disk, so in that case the page uses the copy of the data in `data/portfolio-data.js`. On GitHub Pages or a local server (for example `python -m http.server`), it loads `data/portfolio.json` with `fetch()` as usual.
 
 ## Links
 

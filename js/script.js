@@ -39,6 +39,14 @@ async function loadPortfolio() {
     renderPortfolio(data);
     showContent();
   } catch (error) {
+    // Opened straight from disk (file://): browsers block fetch() there,
+    // so use the copy of the data loaded by data/portfolio-data.js
+    if (window.location.protocol === "file:" && window.PORTFOLIO_DATA) {
+      renderPortfolio(window.PORTFOLIO_DATA);
+      showContent();
+      return;
+    }
+
     console.warn("Portfolio failed to load:", error.message);
     showError(
       "Sorry, the portfolio content couldn't be loaded. " +
